@@ -1,0 +1,159 @@
+/* --- Light Mode (Default) Theme Variables --- */
+:root {
+  --primary-color: #0d6efd;
+  --bg-color: #ffffff;
+  --bg-secondary-color: #f8f9fa;
+  --text-color: #212529;
+  --text-muted-color: #6c757d;
+  --border-color: #dee2e6;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --font-family: 'Inter', sans-serif;
+  --border-radius: 0.5rem;
+}
+
+/* --- Dark Mode Theme Variables --- */
+[data-bs-theme="dark"] {
+  --primary-color: #4dabf7; /* Lighter blue for dark mode */
+  --bg-color: #121212;
+  --bg-secondary-color: #1c1c1c;
+  --text-color: #e9ecef;
+  --text-muted-color: #adb5bd;
+  --border-color: #495057;
+  --card-bg: #1c1c1c;
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* General Styles */
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+/* Reusable Components */
+.section-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.title-underline {
+  width: 80px;
+  height: 4px;
+  background-color: var(--primary-color);
+  margin: 0 auto 1.5rem auto;
+  border-radius: 2px;
+}
+
+/* Navbar */
+header {
+  background: rgba(var(--bg-color), 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-bottom: 1px solid var(--border-color);
+}
+[data-bs-theme="dark"] header {
+    background: rgba(28, 28, 28, 0.75); /* Darker blur for dark mode */
+}
+
+/* Hero Section */
+.hero {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+}
+.hero-img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border: 4px solid white;
+}
+#typed-text {
+  color: #cceeff;
+}
+
+/* Sections */
+#skills, #contact {
+    background-color: var(--bg-secondary-color);
+}
+#about, #projects {
+    background-color: var(--bg-color);
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Skills & Education */
+.tech-icons img {
+  width: 50px;
+  height: 50px;
+  margin: 0.75rem;
+  transition: transform 0.2s ease-in-out;
+}
+[data-bs-theme="dark"] .tech-icons img {
+  filter: invert(1) brightness(1.5); /* Invert icons for dark mode */
+}
+.tech-icons img:hover {
+  transform: translateY(-5px);
+}
+.education-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+/* Projects */
+.project-card {
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+[data-bs-theme="dark"] .project-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.project-card .card-img-top {
+  border-top-left-radius: var(--border-radius);
+  border-top-right-radius: var(--border-radius);
+  height: 250px;
+  object-fit: cover;
+}
+.tech-stack .badge {
+  background-color: var(--bg-secondary-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.4em 0.8em;
+  font-size: 0.8rem;
+}
+
+/* Footer */
+footer {
+  background: #1c1c1c; /* Kept dark for both themes for contrast */
+  color: #f8f9fa;
+  border-top: 1px solid var(--border-color);
+}
+.social-icons a {
+  color: #f8f9fa;
+  margin: 0 0.75rem;
+  font-size: 1.5rem;
+  transition: color 0.2s ease-in-out;
+}
+.social-icons a:hover {
+  color: var(--primary-color);
+}
